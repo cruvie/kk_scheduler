@@ -14,7 +14,7 @@ func init() {
 	kk_env.SetEnv(kk_env.Env(os.Getenv("KK_Schedule")))
 }
 
-var pg = &kk_pg.Config{DSN: kk_pg.PostgresDSN{
+var pg = &kk_pg.Config{Source: kk_pg.PostgresDSN{
 	Host:     "127.0.0.1",
 	Port:     5432,
 	User:     "postgres",

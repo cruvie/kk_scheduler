@@ -9,14 +9,14 @@ import (
 
 func TestAuth(t *testing.T) {
 	_ = UnaryAuth(&AuthConfig{
-		JWTChecker: jwtAuthFunc(&kk_jwt.ConfigJWT{}),
+		JWTChecker: jwtAuthFunc(&kk_jwt.Config{}),
 	})
 	_ = StreamAuth(&AuthConfig{
-		JWTChecker: jwtAuthFunc(&kk_jwt.ConfigJWT{}),
+		JWTChecker: jwtAuthFunc(&kk_jwt.Config{}),
 	})
 }
 
-func jwtAuthFunc(cfg *kk_jwt.ConfigJWT) JWTCheckFunc {
+func jwtAuthFunc(cfg *kk_jwt.Config) JWTCheckFunc {
 	return func(ctx context.Context, token string) (
 		newCtx context.Context,
 		needRefresh bool,

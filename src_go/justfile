@@ -2,14 +2,11 @@
 
 set shell := ["zsh", "-ic"]
 
-default: fmt
+default: fix-fmt
 
 which-shell:
 	echo ${SHELL}
 	pwd
-
-fmt:
-	go tool gofumpt -l -w .
 
 lint:
 	go tool golangci-lint version
@@ -28,8 +25,9 @@ race_detector:
 	#https://zhuanlan.zhihu.com/p/78655582
 	go run -race ./main
 
-fix:
+fix-fmt:
 	go fix ./...
+	go tool gofumpt -l -w .
 
 # 仅做参考，运行前需要删除vendor，目前无法排除https://github.com/uber-go/nilaway/issues/99
 nilaway:
