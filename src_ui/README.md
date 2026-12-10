@@ -1,75 +1,48 @@
-# Nuxt Minimal Starter
+# kk_scheduler UI
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+The web client for kk_scheduler: a **Nuxt 4** single-page app (SSR disabled) using
+Vue 3 and [Nuxt UI](https://ui.nuxt.com/), whose developer toolchain is unified
+by [Vite+](https://viteplus.dev/).
+
+Nuxt owns the framework (routing, layout, data flow, `nuxt.config.ts`); Vite+ owns
+the everyday workflow — formatting, linting, type checks, the `vp` command entry
+point, and the shared Vite runtime. The two are complementary, not alternatives.
 
 ## Setup
 
-Make sure to install dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+```shell
+vp install      # or: npm install
 ```
 
-## Development Server
+## Development
 
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+```shell
+just dev        # Nuxt dev server (nuxt dev)
+just build      # Nuxt production build (nuxt build)
+just check      # vp check: format + lint + type check
+just lint       # vp lint (Oxlint)
+just fmt        # vp fmt (Oxfmt)
 ```
 
-## Production
+Directly:
 
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+```shell
+vp run dev      # run the Nuxt dev script through Vite+
+vp check        # Vite+ static checks
+vp lint         # Vite+ lint
+vp fmt          # Vite+ format
 ```
 
-Locally preview production build:
+`vite.config.ts` holds only the Vite+ toolchain settings (`staged`, `fmt`,
+`lint`); the Nuxt framework config stays in `nuxt.config.ts`.
 
-```bash
-# npm
-npm run preview
+## Layout
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+```text
+src_ui/
+├── nuxt.config.ts     # Nuxt framework config
+├── vite.config.ts     # Vite+ toolchain config (fmt / lint / staged)
+├── app/               # Nuxt app: pages, layouts, components, utils
+├── gen/               # generated protocol TypeScript (buf)
+└── public/            # static assets
 ```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

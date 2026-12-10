@@ -5,10 +5,9 @@
       <UButton icon="i-heroicons-plus" @click="handleCreateService">Create Service</UButton>
     </div>
 
-    <UTable v-model:column-pinning="columnPinning" :data="services" :columns="columns">
-    </UTable>
+    <UTable v-model:column-pinning="columnPinning" :data="services" :columns="columns"> </UTable>
 
-    <ServiceForm ref="serviceFormRef" @serviceUpdated="fetchServices"/>
+    <ServiceForm ref="serviceFormRef" @serviceUpdated="fetchServices" />
 
     <UModal v-model:open="isModalOpen" :title="modalTitle" :ui="{ footer: 'justify-end' }">
       <template #body>
@@ -17,50 +16,58 @@
 
       <template #footer>
         <UButton color="neutral" @click="isModalOpen = false">No</UButton>
-        <UButton :color="modalConfirmButtonColor" @click="handleModalConfirm">{{ modalConfirmButtonText }}</UButton>
+        <UButton :color="modalConfirmButtonColor" @click="handleModalConfirm">{{
+          modalConfirmButtonText
+        }}</UButton>
       </template>
     </UModal>
   </div>
 </template>
 
 <script setup lang="ts">
-import {h, ref, onMounted, resolveComponent} from 'vue';
-import {clientKKSchedule} from '~/utils/api/client';
-import ServiceForm from '~/components/ServiceForm.vue';
-import type {PBRegisterService} from '~~/gen/kk_scheduler/Base_pb';
-import {ServiceList_InputSchema, ServiceDelete_InputSchema} from '~~/gen/kk_scheduler/Service_pb';
-import {create} from '@bufbuild/protobuf';
-import {useToast} from '#imports';
-import type {TableColumn} from '@nuxt/ui';
+import { h, ref, onMounted, resolveComponent } from "vue";
+import { clientKKSchedule } from "~/utils/api/client";
+import ServiceForm from "~/components/ServiceForm.vue";
+import type { PBRegisterService } from "~~/gen/kk_scheduler/Base_pb";
+import { ServiceList_InputSchema, ServiceDelete_InputSchema } from "~~/gen/kk_scheduler/Service_pb";
+import { create } from "@bufbuild/protobuf";
+import { useToast } from "#imports";
+import type { TableColumn } from "@nuxt/ui";
 
-const UButton = resolveComponent('UButton')
+const UButton = resolveComponent("UButton");
 
 const columnPinning = ref({
-  right: ['actions']
-})
+  right: ["actions"],
+});
 
 const services = ref<PBRegisterService[]>([]);
 const serviceFormRef = ref<InstanceType<typeof ServiceForm> | null>(null);
 const toast = useToast();
 
 const isModalOpen = ref(false);
-const modalTitle = ref('');
-const modalDescription = ref('');
-const modalConfirmButtonText = ref('');
-const modalConfirmButtonColor = ref('primary');
+const modalTitle = ref("");
+const modalDescription = ref("");
+const modalConfirmButtonText = ref("");
+const modalConfirmButtonColor = ref("primary");
 let modalConfirmAction: (() => Promise<void>) | null = null;
 
 const columns: TableColumn<PBRegisterService>[] = [
-  {accessorKey: 'ServiceName', header: 'Service Name'},
-  {accessorKey: 'Target', header: 'Target'},
-  {accessorKey: 'AuthToken', header: 'Auth Token'},
+  { accessorKey: "ServiceName", header: "Service Name" },
+  { accessorKey: "Target", header: "Target" },
+  { accessorKey: "AuthToken", header: "Auth Token" },
   {
-    accessorKey: 'actions', header: 'Actions',
-    cell: ({row}) => h('div', {class: 'flex flex-wrap gap-2'}, [
-      h(UButton, {onClick: () => handleEditService(row.original)}, () => 'Edit'),
-      h(UButton, {color: 'error', onClick: () => handleDeleteService(row.original)}, () => 'Delete'),
-    ])
-  }
+    accessorKey: "actions",
+    header: "Actions",
+    cell: ({ row }) =>
+      h("div", { class: "flex flex-wrap gap-2" }, [
+        h(UButton, { onClick: () => handleEditService(row.original) }, () => "Edit"),
+        h(
+          UButton,
+          { color: "error", onClick: () => handleDeleteService(row.original) },
+          () => "Delete",
+        ),
+      ]),
+  },
 ];
 
 const fetchServices = async () => {
@@ -69,7 +76,7 @@ const fetchServices = async () => {
     const response = await clientKKSchedule.serviceList(request);
     services.value = response.ServiceList || [];
   } catch (error) {
-    toast.add({title: 'Error fetching service list', description: String(error), color: 'error'});
+    toast.add({ title: "Error fetching service list", description: String(error), color: "error" });
   }
 };
 
@@ -86,18 +93,18 @@ const handleCreateService = () => {
 };
 
 const handleDeleteService = async (service: PBRegisterService) => {
-  modalTitle.value = 'Warning';
+  modalTitle.value = "Warning";
   modalDescription.value = `Are you sure you want to delete service "${service.ServiceName}"?`;
-  modalConfirmButtonText.value = 'Yes';
-  modalConfirmButtonColor.value = 'error';
+  modalConfirmButtonText.value = "Yes";
+  modalConfirmButtonColor.value = "error";
   modalConfirmAction = async () => {
     try {
-      const request = create(ServiceDelete_InputSchema, {ServiceName: service.ServiceName});
+      const request = create(ServiceDelete_InputSchema, { ServiceName: service.ServiceName });
       await clientKKSchedule.serviceDelete(request);
       await fetchServices();
-      toast.add({title: 'Service deleted successfully', color: 'success'});
+      toast.add({ title: "Service deleted successfully", color: "success" });
     } catch (error) {
-      toast.add({title: 'Error deleting service', description: String(error), color: 'error'});
+      toast.add({ title: "Error deleting service", description: String(error), color: "error" });
     }
   };
   isModalOpen.value = true;

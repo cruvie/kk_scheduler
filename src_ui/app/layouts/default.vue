@@ -1,25 +1,30 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+import type { NavigationMenuItem } from "@nuxt/ui";
 
-const open = ref(true)
+const open = ref(true);
 
-const items: NavigationMenuItem[] = [{
-  label: 'Home',
-  icon: 'i-heroicons-home',
-  to: '/'
-}, {
-  label: 'Job List',
-  icon: 'i-heroicons-cog-6-tooth',
-  to: '/job'
-}, {
-  label: 'Service List',
-  icon: 'i-heroicons-server-stack',
-  to: '/service'
-}, {
-  label: 'Task Execution',
-  icon: 'i-heroicons-clipboard-document-list',
-  to: '/task_execution'
-}]
+const items: NavigationMenuItem[] = [
+  {
+    label: "Home",
+    icon: "i-heroicons-home",
+    to: "/",
+  },
+  {
+    label: "Job List",
+    icon: "i-heroicons-cog-6-tooth",
+    to: "/job",
+  },
+  {
+    label: "Service List",
+    icon: "i-heroicons-server-stack",
+    to: "/service",
+  },
+  {
+    label: "Task Execution",
+    icon: "i-heroicons-clipboard-document-list",
+    to: "/task_execution",
+  },
+];
 </script>
 
 <template>
@@ -30,7 +35,7 @@ const items: NavigationMenuItem[] = [{
       :ui="{
         container: 'h-full',
         inner: 'bg-elevated/25',
-        body: 'py-2'
+        body: 'py-2',
       }"
     >
       <template #header>

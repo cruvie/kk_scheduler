@@ -33,7 +33,7 @@ Users register services (gRPC servers), add jobs with cron specs, and the schedu
 ├── go.mod             # Single Go module: github.com/cruvie/kk_scheduler
 ├── go.sum             # Go dependency checksums
 ├── src_go/            # Go server and kk_scheduler SDK
-├── src_ui/            # Nuxt client and generated TypeScript protocol code
+├── src_ui/            # Nuxt client (Vite+ toolchain) and generated TypeScript protocol code
 ├── src_proto/         # Shared protocol sources for Go and TypeScript
 ├── src_image/         # Dockerfile, Compose file, and image build scripts
 ├── example/           # Deployment example using the published image
@@ -114,10 +114,13 @@ just proto check
 just proto generate
 just go test
 just go lint
+just ui check
 just ui build
 ```
 
 Modify protocols only in `src_proto/`. Generated Go and TypeScript code is written to `src_go/gen/kk_scheduler/` and `src_ui/gen/`, respectively. The web client talks to the server through ConnectRPC (`connect-go` + `@connectrpc/connect-web`) on the HTTP port (default `8667`); native gRPC on the gRPC port (default `8666`) stays available for SDK clients and job triggers.
+
+The web client is a Nuxt app whose developer toolchain is unified by [Vite+](https://viteplus.dev/): `vp check` / `vp lint` / `vp fmt` (or `just ui check`) run formatting, linting and type checks, while `vp run dev` / `vp run build` drive the Nuxt scripts. Nuxt keeps the framework config in `nuxt.config.ts`.
 
 The Go server can also run directly when a local Postgres instance is available:
 

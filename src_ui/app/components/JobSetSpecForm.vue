@@ -19,22 +19,22 @@
 </template>
 
 <script setup lang="ts">
-import {ref, reactive} from 'vue';
-import {clientKKSchedule} from '~/utils/api/client';
-import {JobSetSpec_InputSchema} from '~~/gen/kk_scheduler/Job_pb';
-import {create} from "@bufbuild/protobuf";
-import type {PBJob} from '~~/gen/kk_scheduler/Base_pb';
-import { useToast } from '#imports';
+import { ref, reactive } from "vue";
+import { clientKKSchedule } from "~/utils/api/client";
+import { JobSetSpec_InputSchema } from "~~/gen/kk_scheduler/Job_pb";
+import { create } from "@bufbuild/protobuf";
+import type { PBJob } from "~~/gen/kk_scheduler/Base_pb";
+import { useToast } from "#imports";
 
 const dialogVisible = ref(false);
 const toast = useToast();
 
 const form = reactive({
-  Id: '',
-  Spec: '',
+  Id: "",
+  Spec: "",
 });
 
-const emit = defineEmits(['jobUpdated']);
+const emit = defineEmits(["jobUpdated"]);
 
 const open = (job: PBJob) => {
   dialogVisible.value = true;
@@ -49,11 +49,11 @@ const handleSave = async () => {
       spec: form.Spec,
     });
     await clientKKSchedule.jobSetSpec(request);
-    toast.add({title: 'Job spec updated successfully!', color: 'success'});
+    toast.add({ title: "Job spec updated successfully!", color: "success" });
     dialogVisible.value = false;
-    emit('jobUpdated');
+    emit("jobUpdated");
   } catch (error) {
-    toast.add({title: 'Error setting job spec', description: String(error), color: 'error'});
+    toast.add({ title: "Error setting job spec", description: String(error), color: "error" });
   }
 };
 

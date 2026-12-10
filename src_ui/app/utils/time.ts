@@ -28,17 +28,19 @@ export function isDefaultTime(ts: Timestamp): boolean {
  */
 export function displayTime(ts: Timestamp): string {
   if (isDefaultTime(ts)) {
-    return '-';
+    return "-";
   }
   const date = new Date(Number(ts!.seconds) * 1000);
   // Format: YYYY-MM-DD HH:mm:ss
-  return date.toLocaleString('sv-SE', {
-    timeZone: 'UTC',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  }).replace('T', ' ');
+  return date
+    .toLocaleString("sv-SE", {
+      timeZone: "UTC",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    })
+    .replace("T", " ");
 }
