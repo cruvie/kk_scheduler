@@ -1,0 +1,18 @@
+set shell := ["zsh", "-ic"]
+
+default:
+    @just --list
+
+generate *args:
+    buf generate {{ args }}
+
+lint:
+    buf lint
+
+fix-fmt:
+    buf format -w
+
+build *args:
+    buf build {{ args }}
+
+check: lint build

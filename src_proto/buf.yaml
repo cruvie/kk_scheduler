@@ -1,0 +1,25 @@
+version: v2
+modules:
+  - path: .
+lint:
+  use:
+    - STANDARD
+  except:
+    # The legacy protocol has been released; file names, field names, enum names, and go_package must remain compatible.
+    - FIELD_LOWER_SNAKE_CASE
+    - IMPORT_USED
+    - FILE_LOWER_SNAKE_CASE
+    - PACKAGE_SAME_DIRECTORY
+    - PACKAGE_SAME_GO_PACKAGE
+    - ENUM_VALUE_PREFIX
+    - ENUM_VALUE_UPPER_SNAKE_CASE
+    - ENUM_ZERO_VALUE_SUFFIX
+    - SERVICE_SUFFIX
+    - PACKAGE_VERSION_SUFFIX
+    - PACKAGE_DIRECTORY_MATCH
+    - RPC_REQUEST_STANDARD_NAME
+    - RPC_RESPONSE_STANDARD_NAME
+    - RPC_REQUEST_RESPONSE_UNIQUE
+breaking:
+  use:
+    - FILE

@@ -26,6 +26,20 @@ Users register services (gRPC servers), add jobs with cron specs, and the schedu
   </tr>
 </table>
 
+## Repository Layout
+
+```text
+.
+├── go.mod             # Single Go module: github.com/cruvie/kk_scheduler
+├── go.sum             # Go dependency checksums
+├── src_go/            # Go server and kk_scheduler SDK
+├── src_ui/            # Nuxt client and generated TypeScript protocol code
+├── src_proto/         # Shared protocol sources for Go and TypeScript
+├── src_image/         # Dockerfile, Compose file, and image build scripts
+├── example/           # Deployment example using the published image
+└── justfile           # Workspace command entry point
+```
+
 ## System Design
 
 ```mermaid
@@ -62,35 +76,76 @@ graph TB
 
 ## Deploy
 
-### Docker
-
-[docker-compose](https://github.com/cruvie/kk_scheduler/tree/main/deploy-docker)
+### Run the published image
 
 ```shell
+git clone https://github.com/cruvie/kk_scheduler.git
+cd kk_scheduler/example
 docker compose up -d
 ```
 
-Visit http://localhost:8668
+Visit <http://localhost:8668> after startup. You can change the image tag in `example/docker-compose.yml` to use a specific release.
+
+To stop the stack:
+
+```shell
+docker compose down
+```
+
+### Build and run from source
+
+Install Just, Docker with Compose and Buildx, and Node.js with npm. From the repository root, run:
+
+```shell
+just image up
+```
+
+This builds the Nuxt web client and the Go image. Open <http://localhost:8668> after startup. To stop the local stack:
+
+```shell
+just image down
+```
+
+## Development Commands
+
+```shell
+just --list
+just proto check
+just proto generate
+just go test
+just go lint
+just ui build
+```
+
+Modify protocols only in `src_proto/`. Generated Go and TypeScript code is written to `src_go/gen/kk_scheduler/` and `src_ui/gen/`, respectively. The web client talks to the server through ConnectRPC (`connect-go` + `@connectrpc/connect-web`) on the HTTP port (default `8667`); native gRPC on the gRPC port (default `8666`) stays available for SDK clients and job triggers.
+
+The Go server can also run directly when a local Postgres instance is available:
+
+```shell
+just go run
+```
+
+The server reads `config.toml` from its working directory (`src_go/config.toml` by default).
 
 ## Usage
 
 ### 1. Install
 
 ```shell
-go get github.com/cruvie/kk_scheduler/go@latest
+go get github.com/cruvie/kk_scheduler@latest
 ```
 
 ### 2. Implement trigger server
 
-Run a gRPC server that implements `kk_scheduler.UnimplementedKKScheduleTriggerServer`
+Run a gRPC server that implements `kk_scheduler.UnimplementedKKScheduleTriggerServer`.
 
-See [client_server_test.go](https://github.com/cruvie/kk_scheduler/blob/main/go/internal/scheduler_test/client_server_test.go)
+See [client_server_test.go](https://github.com/cruvie/kk_scheduler/blob/main/src_go/internal/scheduler_test/client_server_test.go)
 
 ### 3. Register service and job
 
 Put a service and job into kk_scheduler, then enable the job.
 
-See [readme_test.go](https://github.com/cruvie/kk_scheduler/blob/main/go/internal/scheduler_test/readme_test.go)
+See [readme_test.go](https://github.com/cruvie/kk_scheduler/blob/main/src_go/internal/scheduler_test/readme_test.go)
 
 ## Contribute
 
@@ -100,11 +155,11 @@ Any test case PR is welcome.
 
 ### Support more storage engines
 
-kk_scheduler uses Postgres as default storage engine, but any storage engine that implements [StoreDriver](https://github.com/cruvie/kk_scheduler/blob/main/go/internal/store_driver/driver.go) can be used.
+kk_scheduler uses Postgres as default storage engine, but any storage engine that implements [StoreDriver](https://github.com/cruvie/kk_scheduler/blob/main/src_go/internal/store_driver/driver.go) can be used.
 
-1. Create a `store_xxxx.go` in `internal/store_driver/` like [postgres.go](https://github.com/cruvie/kk_scheduler/blob/main/go/internal/store_driver/postgres.go)
-2. Register it in `NewStoreDriver()` in [driver.go](https://github.com/cruvie/kk_scheduler/blob/main/go/internal/store_driver/driver.go)
-3. Add config field in [config.go](https://github.com/cruvie/kk_scheduler/blob/main/go/internal/g_config/config.go) and [config.toml](https://github.com/cruvie/kk_scheduler/blob/main/go/config.toml)
+1. Create a `store_xxxx.go` in `src_go/internal/store_driver/` like [postgres.go](https://github.com/cruvie/kk_scheduler/blob/main/src_go/internal/store_driver/postgres.go)
+2. Register it in `NewStoreDriver()` in [driver.go](https://github.com/cruvie/kk_scheduler/blob/main/src_go/internal/store_driver/driver.go)
+3. Add config field in [config.go](https://github.com/cruvie/kk_scheduler/blob/main/src_go/internal/g_config/config.go) and [config.toml](https://github.com/cruvie/kk_scheduler/blob/main/src_go/config.toml)
 
 ### Improve readme doc and code comments
 

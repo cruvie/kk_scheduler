@@ -5,9 +5,12 @@ node_modules
 package-lock.json
 **/.DS_Store
 **/dist
+**/.output
+**/.nuxt
 kk_scheduler.iml
 logs/
 **/logs/
 vendor
 /kk_go_kit/
-deploy-docker/postgres
+src_image/compose/postgres
+example/postgres

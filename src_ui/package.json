@@ -1,0 +1,29 @@
+{
+  "name": "kk_scheduler",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "npm install": " npm install --force",
+    "install check-updates": "npm install -g npm-check-updates",
+    "dep-kk_kit": "npm install git+https://gitee.com/cruvie/kk_kit.git",
+    "check-updates": "npm-check-updates",
+    "update package.json deps": "ncu -u",
+    "cache clean": " npm cache clear --force",
+    "skill": "npx skills add nuxt/ui --global"
+  },
+  "dependencies": {
+    "kk_kit": "git+https://gitee.com/cruvie/kk_kit.git",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@connectrpc/connect-web": "^2.3.2",
+    "@nuxt/ui": "^4.13.1"
+  }
+}

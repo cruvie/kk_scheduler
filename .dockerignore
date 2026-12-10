@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+.DS_Store
+**/node_modules
+src_ui/.nuxt
+src_image/compose/postgres
+example/postgres
+example/logs
+src_go/vendor
+src_go/logs

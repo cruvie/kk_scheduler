@@ -1,0 +1,73 @@
+edition = "2023";
+
+package kk_scheduler;
+
+option go_package = "github.com/cruvie/kk_scheduler/src_go/gen/kk_scheduler";
+import "kk_scheduler/extend_field.proto";
+import "google/protobuf/timestamp.proto";
+
+enum TaskExecutionStatus {
+  TASK_EXECUTION_STATUS_UNSPECIFIED = 0;
+  TASK_EXECUTION_STATUS_Init = 1;
+  TASK_EXECUTION_STATUS_RUNNING = 2;
+  TASK_EXECUTION_STATUS_COMPLETED = 3;
+  TASK_EXECUTION_STATUS_FAILED = 4;
+}
+
+message PBTaskExecution {
+  string Id = 1;
+  string JobId = 2;
+  TaskExecutionStatus Status = 3;
+  google.protobuf.Timestamp StartedAt = 4;
+  google.protobuf.Timestamp FinishedAt = 5;
+  string Log = 6;
+}
+
+message TaskCreate {
+  message Input {
+    string Id = 1[(field_behavior) = REQUIRED, (field_behavior) = UUID7];
+    string JobId = 2[(field_behavior) = REQUIRED, (field_behavior) = UUID7];
+  }
+  message Output {}
+}
+
+message TaskUpdateStatus {
+  message Input {
+    string Id = 1[(field_behavior) = REQUIRED, (field_behavior) = UUID7];
+    TaskExecutionStatus status = 2[(field_behavior) = REQUIRED];
+  }
+  message Output {}
+}
+
+message TaskAppendLog {
+  message Input {
+    string Id = 1[(field_behavior) = REQUIRED, (field_behavior) = UUID7];
+    string Log = 2[(field_behavior) = REQUIRED];
+  }
+  message Output {}
+}
+
+message TaskExecutionList {
+  message Input {
+    string JobId = 1[(field_behavior) = UUID7];
+  }
+  message Output {
+    repeated PBTaskExecution TaskExecutionList = 1;
+  }
+}
+
+message TaskExecutionGet {
+  message Input {
+    string Id = 1[(field_behavior) = REQUIRED, (field_behavior) = UUID7];
+  }
+  message Output {
+    PBTaskExecution TaskExecution = 1;
+  }
+}
+
+message TaskExecutionDelete {
+  message Input {
+    string Id = 1[(field_behavior) = REQUIRED, (field_behavior) = UUID7];
+  }
+  message Output {}
+}

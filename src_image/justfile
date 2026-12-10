@@ -1,0 +1,21 @@
+set shell := ["zsh", "-ic"]
+
+default:
+    @just --list
+
+build-ui:
+    cd ../src_ui && npm run build
+
+build-go:
+    docker buildx build --load --build-arg GOVERSION=1.27.0 -f Dockerfile -t cruvie/kk_scheduler:local ..
+
+build: build-ui build-go
+
+up: build
+    docker compose -f compose/docker-compose.yml up -d --no-build
+
+down:
+    docker compose -f compose/docker-compose.yml down
+
+logs:
+    docker compose -f compose/docker-compose.yml logs -f
